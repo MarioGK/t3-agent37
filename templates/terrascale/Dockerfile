@@ -1,4 +1,3 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS dotnet10
 FROM mcr.microsoft.com/dotnet/sdk:11.0 AS dotnet11
 FROM docker.io/library/golang:1.27.4-bookworm AS go
 FROM ghcr.io/astral-sh/uv:0.13.8@sha256:5cc1805e2426484abca4ad46ea783bab281fdb225fd82d8ce6d66a81254bac85 AS uv
@@ -21,7 +20,6 @@ RUN set -eu; \
       shellcheck strace unzip util-linux zlib1g-dev; \
     rm -rf /var/lib/apt/lists/*
 
-COPY --from=dotnet10 /usr/share/dotnet /usr/share/dotnet
 COPY --from=dotnet11 /usr/share/dotnet /usr/share/dotnet
 COPY --from=go /usr/local/go /usr/local/go
 COPY --from=rust /usr/local/rustup /usr/local/rustup
@@ -166,7 +164,7 @@ RUN set -eu; \
     codex --version; claude --version; opencode --version; test "$(agy --version)" = "$ANTIGRAVITY_VERSION"; \
     go version; gofmt -h >/dev/null 2>&1; \
     dotnet --list-sdks > /tmp/terrascale-sdks; \
-    grep -E '^10\.' /tmp/terrascale-sdks; grep -E '^11\.' /tmp/terrascale-sdks; \
+    grep -E '^11\.' /tmp/terrascale-sdks; if grep -Ev '^11\.' /tmp/terrascale-sdks; then exit 1; fi; \
     rm /tmp/terrascale-sdks; \
     node --version; npm --version; \
     test "$(mise exec node@24.21.0 -- node --version)" = v24.21.0; \

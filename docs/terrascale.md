@@ -174,7 +174,7 @@ to configure a sandbox that already exists.
 
 ## Publish the template
 
-The image includes T3, OpenCode, Codex, Claude Code, Antigravity CLI, Tailscale, .NET 10 and 11, Go 1.27.4,
+The image includes T3, OpenCode, Codex, Claude Code, Antigravity CLI, Tailscale, .NET 11, Go 1.27.4,
 Rust 1.99.1 with rustfmt and Clippy, Python 3.12 with uv, and Node 24 with
 mise. The Node pins are 24.21.0 with npm 11.18.0 and 24.22.1. The image also
 includes Git, GitHub CLI, GCC, Make, Ruby, ShellCheck, actionlint, the TerraScale `ts`
